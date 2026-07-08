@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Verdant Supply Co.</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%23315f43'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='34' font-family='Arial' font-weight='800' fill='white'%3EV%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="topbar">
+      <span>Free carbon-neutral delivery over $75</span>
+      <span>Ships in 24 hours</span>
+    </div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="Verdant Supply home">
+        <span class="brand-mark">V</span>
+        <span>Verdant Supply Co.</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#shop">Shop</a>
+        <a href="#ritual">Ritual</a>
+        <a href="#journal">Journal</a>
+      </nav>
+      <button class="cart-button" id="cartButton" type="button" aria-label="Open cart">
+        <span class="cart-icon" aria-hidden="true">⌁</span>
+        <span id="cartCount">0</span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="heroTitle">
+        <img src="./assets/verdant-hero.png" alt="Premium indoor plant care products arranged on a sunlit plant bench" />
+        <div class="hero-copy">
+          <p class="eyebrow">Indoor plant care, edited beautifully</p>
+          <h1 id="heroTitle">Verdant Supply Co.</h1>
+          <p>Shop elevated essentials for calmer watering, cleaner pruning, richer soil, and thriving rooms.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#shop">Shop the collection</a>
+            <a class="button ghost" href="#ritual">Build a care ritual</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="metrics" aria-label="Store highlights">
+        <div><strong>4.9/5</strong><span>Average care rating</span></div>
+        <div><strong>18k+</strong><span>Plants supported</span></div>
+        <div><strong>1%</strong><span>For urban canopy projects</span></div>
+      </section>
+
+      <section class="shop-section" id="shop">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Catalog</p>
+            <h2>Everything your plants ask for quietly.</h2>
+          </div>
+          <div class="search-wrap">
+            <input id="searchInput" type="search" placeholder="Search products" aria-label="Search products" />
+          </div>
+        </div>
+
+        <div class="shop-layout">
+          <aside class="filters" aria-label="Product filters">
+            <div class="filter-head">
+              <h3>Filters</h3>
+              <button id="clearFilters" type="button">Clear</button>
+            </div>
+            <label>
+              Category
+              <select id="categoryFilter">
+                <option value="all">All categories</option>
+                <option value="Planters">Planters</option>
+                <option value="Care">Care</option>
+                <option value="Tools">Tools</option>
+                <option value="Soil">Soil</option>
+                <option value="Seeds">Seeds</option>
+              </select>
+            </label>
+            <label>
+              Max price
+              <input id="priceFilter" type="range" min="12" max="96" value="96" />
+              <span class="range-value" id="priceValue">$96</span>
+            </label>
+            <fieldset>
+              <legend>Care level</legend>
+              <label class="check"><input type="checkbox" value="Beginner" checked /> Beginner</label>
+              <label class="check"><input type="checkbox" value="Daily" checked /> Daily</label>
+              <label class="check"><input type="checkbox" value="Expert" checked /> Expert</label>
+            </fieldset>
+          </aside>
+
+          <div class="products-wrap">
+            <div class="toolbar">
+              <span id="resultCount">0 products</span>
+              <select id="sortSelect" aria-label="Sort products">
+                <option value="featured">Featured</option>
+                <option value="low">Price: low to high</option>
+                <option value="high">Price: high to low</option>
+                <option value="rating">Top rated</option>
+              </select>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="ritual" id="ritual" aria-labelledby="ritualTitle">
+        <div>
+          <p class="eyebrow">Guided ritual</p>
+          <h2 id="ritualTitle">A weekly care rhythm that feels less like chores.</h2>
+        </div>
+        <div class="ritual-steps">
+          <span>Check moisture</span>
+          <span>Mist gently</span>
+          <span>Prune cleanly</span>
+          <span>Feed monthly</span>
+        </div>
+      </section>
+    </main>
+
+    <div class="overlay" id="overlay" hidden></div>
+    <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping cart" aria-hidden="true">
+      <div class="drawer-head">
+        <h2>Your cart</h2>
+        <button class="icon-button" id="closeCart" type="button" aria-label="Close cart">×</button>
+      </div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="promo">
+        <input id="promoInput" placeholder="Promo code" aria-label="Promo code" />
+        <button id="promoButton" type="button">Apply</button>
+      </div>
+      <div class="totals">
+        <div><span>Subtotal</span><strong id="subtotal">$0</strong></div>
+        <div><span>Shipping</span><strong id="shipping">$0</strong></div>
+        <div><span>Discount</span><strong id="discount">$0</strong></div>
+        <div class="grand"><span>Total</span><strong id="grandTotal">$0</strong></div>
+      </div>
+      <button class="button primary checkout" id="checkoutButton" type="button">Checkout securely</button>
+    </aside>
+
+    <dialog class="checkout-modal" id="checkoutModal">
+      <form method="dialog" class="payment-form" id="paymentForm">
+        <div class="modal-head">
+          <div>
+            <p class="eyebrow">Mock gateway</p>
+            <h2>Secure checkout</h2>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="Close checkout">×</button>
+        </div>
+        <label>Cardholder name<input required name="name" autocomplete="cc-name" placeholder="Mina Patel" /></label>
+        <label>Card number<input required name="card" inputmode="numeric" maxlength="19" placeholder="4242 4242 4242 4242" /></label>
+        <div class="form-row">
+          <label>Expiry<input required name="expiry" placeholder="08/29" /></label>
+          <label>CVC<input required name="cvc" inputmode="numeric" maxlength="4" placeholder="123" /></label>
+        </div>
+        <button class="button primary" id="payButton" type="submit">Pay <span id="payTotal">$0</span></button>
+        <p class="secure-note">Test checkout only. No payment is processed.</p>
+      </form>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="./script.js"></script>
+  </body>
+</html>
